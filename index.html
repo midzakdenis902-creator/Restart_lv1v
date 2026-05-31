@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Преміум Реставрація та Переклейка Меблів | Майстерня Дениса</title>
+    <style>
+        :root {
+            --bg-dark: #0f0f0f;
+            --bg-card: #1a1a1a;
+            --bg-accent: #242424;
+            --gold: #d4af37;
+            --gold-hover: #f3e5ab;
+            --text-light: #f5f5f5;
+            --text-muted: #999;
+            --success: #2ecc71;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.5;
+            padding-bottom: 75px; /* Простір для нижнього меню */
+        }
+
+        /* ШАПКА ТА БАНЕР */
+        header {
+            background: linear-gradient(rgba(0,0,0,0.85), rgba(15,15,15,1)), url('https://images.unsplash.com/photo-1581534187802-981d2094bd83?q=80&w=600') center/cover;
+            padding: 40px 20px 25px 20px;
+            text-align: center;
+            border-bottom: 1px solid #222;
+        }
+
+        .logo-title {
+            font-size: 26px;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 800;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        header p {
+            font-size: 13px;
+            color: var(--gold-hover);
+            margin-top: 5px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* КНОПКИ ТА ЕЛЕМЕНТИ КЕРУВАННЯ */
+        .cta-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--gold);
+            color: #000;
+            padding: 14px 28px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 15px;
+            border: none;
+            width: 100%;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.25);
+            transition: all 0.2s;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .cta-btn:active {
+            transform: scale(0.97);
+            background-color: var(--gold-hover);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--gold);
+            border: 2px solid var(--gold);
+            box-shadow: none;
+            margin-top: 10px;
+        }
+
+        .btn-outline:active {
+            background: rgba(212, 175, 55, 0.1);
+        }
+
+        /* СЕКЦІЇ ТА НАВІГАЦІЯ */
+        nav {
+            position: fixed;
+            bottom: 0; left: 0; width: 100%;
+            background-color: rgba(26, 26, 26, 0.96);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: space-around;
+            border-top: 1px solid #2d2d2d;
+            z-index: 100;
+            padding: 6px 0 max(6px, env(safe-area-inset-bottom));
+        }
+
+        nav button {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 11px;
+            font-weight: bold;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+        }
+
+        nav button .icon {
+            font-size: 20px;
+        }
+
+        nav button.active {
+            color: var(--gold);
+        }
+
+        .page {
+            display: none;
+            padding: 20px 15px;
+            max-width: 550px;
+            margin: 0 auto;
+            animation: slideUp 0.3s ease-out;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            color: var(--gold);
+            font-size: 22px;
+            margin: 25px 0 15px 0;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        h2::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: #2d2d2d;
+        }
+
+        /* КОМПОНЕНТИ ТА КАРТКИ */
+        .hero-box {
+            background: linear-gradient(135deg, #1e1e1e 0%, #121212 100%);
+            padding: 25px 20px;
+            border-radius: 16px;
+            border: 1px solid #2d2d2d;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .hero-box h3 {
+            font-size: 19px;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .hero-box p {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-gap: 12px;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid #252525;
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .stat-card .num {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--gold);
+            display: block;
+        }
+
+        .stat-card .label {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        /* СЛАЙДЕРЫ ДО/ПОСЛЕ */
+        .slider-wrapper {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 12px;
+            border: 1px solid #252525;
+            margin-bottom: 20px;
+        }
+
+        .slider-title {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--gold-hover);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .slider-container {
+            position: relative;
+            width: 100%;
+            height: 260px;
+            overflow: hidden;
+            border-radius: 10px;
+        }
+
+        .slider-img {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* Фото-заглушки для 3-х різних слайдерів */
+        .b1 { background-image: url('https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?q=80&w=500'); }
+        .a1 { background-image: url('https://images.unsplash.com/photo-1540518614846-7eded433c457?q=80&w=500'); }
+        
+        .b2 { background-image: url('https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?q=80&w=500'); }
+        .a2 { background-image: url('https://images.unsplash.com/photo-1595428774223-ef52624120d2?q=80&w=500'); }
+
+        .b3 { background-image: url('https://images.unsplash.com/photo-1544015759-11309473a490?q=80&w=500'); }
+        .a3 { background-image: url('https://images.unsplash.com/photo-1517705008128-361805f42e86?q=80&w=500'); }
+
+        .img-after { width: 50%; border-right: 2px solid var(--gold); }
+
+        .slider-resize {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            opacity: 0; cursor: ew-resize; z-index: 10;
+        }
+
+        .badge {
+            position: absolute; top: 10px; padding: 3px 8px;
+            font-size: 11px; font-weight: bold; border-radius: 4px; z-index: 5;
+        }
+        .bdg-b { left: 10px; background: rgba(231, 76, 60, 0.85); }
+        .bdg-a { right: 10px; background: rgba(46, 204, 113, 0.85); }
+
+        /* КАРТКИ ПОСЛУГ ТА ПРАЙС */
+        .service-card {
+            background: var(--bg-card);
+            border: 1px solid #252525;
+            border-radius: 14px;
+            padding: 16px;
+            margin-bottom: 15px;
+        }
+
+        .service-info {
+            margin-bottom: 15px;
+        }
+
+        .service-info h3 {
+            color: #fff;
+            font-size: 17px;
+            margin-bottom: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .price-tag {
+            color: var(--gold);
+            font-size: 15px;
+            font-weight: 700;
+            background: rgba(212,175,55,0.1);
+            padding: 2px 8px;
+            border-radius: 6px;
+        }
+
+        .service-info p {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        /* ЕЛЕМЕНТИ СТОРІНКИ КОНТАКТІВ */
+        .contact-btn-box {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            background: var(--bg-card);
+            border: 1px solid #2d2d2d;
+            padding: 16px;
+            border-radius: 14px;
+            text-decoration: none;
+            color: #fff;
+        }
+
+        .contact-item .icon-circle {
+            width: 45px; height: 45px;
+            background: var(--bg-accent);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 20px; margin-right: 15px;
+            border: 1px solid #333;
+        }
+
+        .contact-item .label {
+            font-size: 12px; color: var(--text-muted); display: block;
+        }
+
+        /* МОДАЛЬНЕ ВІКНО */
+        .modal {
+            display: none; position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.85); z-index: 200;
+            justify-content: center; align-items: center; padding: 15px;
+        }
+
+        .modal-content {
+            background: var(--bg-card);
+            padding: 24px;
+            border-radius: 16px;
+            width: 100%; max-width: 380px;
+            border: 1px solid #333;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .modal-content h3 {
+            color: var(--gold); font-size: 19px; margin-bottom: 8px;
+        }
+
+        .modal-content input, .modal-content select {
+            width: 100%; padding: 12px; margin-bottom: 12px;
+            background: #111; border: 1px solid #333;
+            color: #fff; border-radius: 8px; font-size: 14px;
+        }
+
+        .modal-content input:focus, .modal-content select:focus {
+            border-color: var(--gold); outline: none;
+        }
+
+        .modal-buttons {
+            display: flex; gap: 10px; margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-title">Майстерня Дениса</div>
+        <p>⚡ Професійне відновлення та переклейка меблів ⚡</p>
+    </header>
+
+    <div id="home" class="page active">
+        <div class="hero-box">
+            <h3>Повернемо вашим меблям заводську міцність та первинний блиск!</h3>
+            <p>Старі стільці розхиталися, а улюблений комод втратив вигляд? Не поспішайте викидати гроші на нові меблі з тирси. Якісна реставрація продовжить життя дереву ще на десятки років.</p>
+            <button class="cta-btn" onclick="openModal('Загальний прорахунок')">Безкоштовний прорахунок</button>
+            <button class="cta-btn btn-outline" onclick="showPage('gallery')">Дивитись роботи 📸</button>
+        </div>
+
+        <h2>Наша статистика</h2>
+        <div class="grid-2" style="margin-bottom: 20px;">
+            <div class="stat-card"><span class="num">450+</span><span class="label">Відновлених стільців</span></div>
+            <div class="stat-card"><span class="num">70%</span><span class="label">Економії бюджету</span></div>
+            <div class="stat-card"><span class="num">3 роки</span><span class="label">Гарантії на склейку</span></div>
+            <div class="stat-card"><span class="num">100%</span><span class="label">Задоволених клієнтів</span></div>
+        </div>
+
+        <h2>Як ми працюємо?</h2>
+        <div class="service-card" style="padding: 12px 16px;">
+            <p style="font-size: 14px; margin-bottom: 8px;"><strong>1. Діагностика та оцінка</strong> — Надсилаєте фото, обговорюємо фронт робіт та фіксуємо ціну.</p>
+            <p style="font-size: 14px; margin-bottom: 8px;"><strong>2. Розбирання та очищення</strong> — Повністю демонтуємо старі вузли, зчищаємо залишки старого клею.</p>
+            <p style="font-size: 14px; margin-bottom: 8px;"><strong>3. Переклейка та пресування</strong> — Використовуємо професійний столярний клей та затискаємо елементи у вакуумні струбцини.</p>
+            <p style="font-size: 14px;"><strong>4. Фінішна обробка</strong> — Шліфуємо, відновлюємо лакофарбове покриття та повертаємо вам оновлені меблі.</p>
+        </div>
+        
+        <button class="cta-btn" onclick="showPage('services')">Перейти до послуг та цін ➔</button>
+    </div>
+
+    <div id="services" class="page">
+        <h2>Каталог послуг та ціни</h2>
+        <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 15px;">*Вказано орієнтовну вартість. Кінцева ціна залежить від стану деревини та складності конструкції.</p>
+
+        <div class="service-card">
+            <div class="service-info">
+                <h3>Переклейка стільців <span class="price-tag">від 350 грн</span></h3>
+                <p>Повне розбирання, усунення люфтів та скрипів, заміна шипових з'єднань, проклеювання професійними сумішами під пресом.</p>
+            </div>
+            <button class="cta-btn" onclick="openModal('Переклейка стільців')">Замовити послугу</button>
+        </div>
+
+        <div class="service-card">
+            <div class="service-info">
+                <h3>Реставрація столів <span class="price-tag">від 1200 грн</span></h3>
+                <p>Шліфування стільниці, видалення глибоких подряпин, гарячих плям та сколів. Покриття преміальним стійким лаком або маслом.</p>
+            </div>
+            <button class="cta-btn" onclick="openModal('Реставрація столів')">Замовити послугу</button>
+        </div>
+
+        <div class="service-card">
+            <div class="service-info">
+                <h3>Ремонт комодів та шаф <span class="price-tag">від 950 грн</span></h3>
+                <p>Регулювання та заміна висувних механізмів, відновлення фасадів, укріплення каркасу та заміна пошкодженої фурнітури.</p>
+            </div>
+            <button class="cta-btn" onclick="openModal('Ремонт комодів та шаф')">Замовити послугу</button>
+        </div>
+
+        <div class="service-card">
+            <div class="service-info">
+                <h3>Оновлення м'яких елементів <span class="price-tag">від 400 грн</span></h3>
+                <p>Часткова або повна заміна просівшого поролону (ППУ) та перетяжка сидінь новою зносостійкою тканиною чи шкірозамінником.</p>
+            </div>
+            <button class="cta-btn" onclick="openModal('Оновлення м\'яких елементів')">Замовити послугу</button>
+        </div>
+    </div>
+
+    <div id="gallery" class="page">
+        <h2>Портфоліо (До / Після)</h2>
+        <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 20px;">Проведіть пальцем по зображенню вліво або вправо, щоб оцінити якість нашого відновлення:</p>
+
+        <div class="slider-wrapper">
+            <div class="slider-title"><span>🪑 Обідній стілець (ХVІІІ ст)</span> <span>Детальніше ➔</span></div>
+            <div class="slider-container">
+                <div class="slider-img b1"></div>
+                <div class="slider-img img-after a1" id="s-img-1"></div>
+                <input type="range" min="0" max="100" value="50" class="slider-resize" oninput="updateSlider(this, 's-img-1')">
+                <div class="badge bdg-b">ДО</div><div class="badge bdg-a">ПІСЛЯ</div>
+            </div>
+            <button class="cta-btn btn-outline" style="padding: 8px; font-size: 13px;" onclick="openModal('Консультація по стільцю')">Хочу так само</button>
+        </div>
+
+        <div class="slider-wrapper">
+            <div class="slider-title"><span>☕ Журнальний столик з дуба</span> <span>Детальніше ➔</span></div>
+            <div class="slider-container">
+                <div class="slider-img b2"></div>
+                <div class="slider-img img-after a2" id="s-img-2"></div>
+                <input type="range" min="0" max="100" value="50" class="slider-resize" oninput="updateSlider(this, 's-img-2')">
+                <div class="badge bdg-b">ДО</div><div class="badge bdg-a">ПІСЛЯ</div>
+            </div>
+            <button class="cta-btn btn-outline" style="padding: 8px; font-size: 13px;" onclick="openModal('Консультація по столику')">Хочу так само</button>
+        </div>
+
+        <div class="slider-wrapper">
+            <div class="slider-title"><span>💼 Старовинне робоче крісло</span> <span>Детальніше ➔</span></div>
+            <div class="slider-container">
+                <div class="slider-img b3"></div>
+                <div class="slider-img img-after a3" id="s-img-3"></div>
+                <input type="range" min="0" max="100" value="50" class="slider-resize" oninput="updateSlider(this, 's-img-3')">
+                <div class="badge bdg-b">ДО</div><div class="badge bdg-a">ПІСЛЯ</div>
+            </div>
+            <button class="cta-btn btn-outline" style="padding: 8px; font-size: 13px;" onclick="openModal('Консультація по кріслу')">Хочу так само</button>
+        </div>
+    </div>
+
+    <div id="contacts" class="page">
+        <h2>Зв'язатися зі мною</h2>
+        <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 20px;">Ви можете зателефонувати безпосередньо або написати на електронну скриньку. Я відповідаю швидко.</p>
+
+        <div class="contact-btn-box">
+            <a href="tel:+380689198106" class="contact-item">
+                <div class="icon-circle" style="color: #2ecc71;">📞</div>
+                <div>
+                    <span class="label">Прямий телефон майстра</span>
+                    <strong>+38 (068) 919-81-06</strong>
+                </div>
+            </a>
+
+            <a href="mailto:midzakdenis13@gmail.com" class="contact-item">
+                <div class="icon-circle" style="color: #e74c3c;">✉️</div>
+                <div>
+                    <span class="label">Електронна пошта для фото</span>
+                    <strong>midzakdenis13@gmail.com</strong>
+                </div>
+            </a>
+        </div>
+
+        <h2>Швидка заявка</h2>
+        <div class="service-card" style="margin-top: 10px;">
+            <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">Заповніть форму прямо тут, і я отримаю ваше сповіщення:</p>
+            <form onsubmit="handleForm(event)">
+                <input type="text" id="f-name" placeholder="Ваше ім'я" required style="width: 100%; padding: 12px; margin-bottom: 10px; background: #111; border: 1px solid #333; color: #fff; border-radius: 8px;">
+                <input type="tel" id="f-phone" placeholder="Номер телефону" value="+380" required style="width: 100%; padding: 12px; margin-bottom: 15px; background: #111; border: 1px solid #333; color: #fff; border-radius: 8px;">
+                <button type="submit" class="cta-btn">Надіслати запит</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="orderModal" class="modal">
+        <div class="modal-content">
+            <h3>Заявка на прорахунок</h3>
+            <p id="modal-subtitle" style="font-size: 13px; color: var(--text-muted); margin-bottom: 15px;"></p>
+            <form onsubmit="handleForm(event)">
+                <input type="text" placeholder="Ваше ім'я" required>
+                <input type="tel" placeholder="Номер телефону" value="+380" required>
+                <select>
+                    <option value="Терміново">Потрібно зробити якнайшвидше</option>
+                    <option value="Протягом тижня">Протягом 1-2 тижнів</option>
+                    <option value="Просто дізнатись ціну">Просто дізнатись точну ціну</option>
+                </select>
+                <div class="modal-buttons">
+                    <button type="submit" class="cta-btn" style="padding: 10px 15px;">Надіслати</button>
+                    <button type="button" class="cta-btn btn-outline" style="margin-top:0; padding: 10px 15px;" onclick="closeModal()">Скасувати</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <nav>
+        <button id="nav-home" class="active" onclick="showPage('home')">
+            <span class="icon">🏠</span><span>Головна</span>
+        </button>
+        <button id="nav-services" onclick="showPage('services')">
+            <span class="icon">🛠️</span><span>Послуги</span>
+        </button>
+        <button id="nav-gallery" onclick="showPage('gallery')">
+            <span class="icon">📸</span><span>До/Після</span>
+        </button>
+        <button id="nav-contacts" onclick="showPage('contacts')">
+            <span class="icon">📞</span><span>Контакти</span>
+        </button>
+    </nav>
+
+    <script>
+        // Перемикання між сторінками сайту
+        function showPage(id) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+
+            document.getElementById(id).classList.add('active');
+            document.getElementById('nav-' + id).classList.add('active');
+            
+            window.scrollTo({ top: 0, behavior: 'instant' });
+        }
+
+        // Логіка роботи для ВСІХ повзунків "До/Після"
+        function updateSlider(element, targetImgId) {
+            const val = element.value;
+            const targetImg = document.getElementById(targetImgId);
+            targetImg.style.width = val + '%';
+            targetImg.style.borderRightWidth = (val == 0 || val == 100) ? '0px' : '2px';
+        }
+
+        // Робота з модальним вікном
+        function openModal(serviceName) {
+            document.getElementById('modal-subtitle').innerText = "Послуга: " + serviceName;
+            document.getElementById('orderModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('orderModal').style.display = 'none';
+        }
+
+        // Обробка форми
+        function handleForm(e) {
+            e.preventDefault();
+            alert('Дякуємо! Заявка прийнята. Денис зв\'яжеться з вами найближчим часом для уточнення деталей робіт.');
+            closeModal();
+        }
+    </script>
+</body>
+</html>
